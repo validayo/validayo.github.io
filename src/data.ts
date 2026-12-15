@@ -20,8 +20,8 @@ export const projects = [
   {
     title: 'Shoot For Arts',
     summary:
-      'I built the booking system for my photography business. PostgreSQL checks for overlapping sessions. In Stripe’s sandbox, I verified that a repeated payment notification counted as one deposit.',
-    stack: 'React, TypeScript, Supabase, Stripe',
+      'I built the platform I use to run my photography business. It connects bookings, contracts and payments. I also tested an AI assistant that drafts a contract and invoice from the same client request.',
+    stack: 'React, TypeScript, PostgreSQL, Supabase, Stripe',
     image: 'schedule',
     width: 1240,
     height: 963,
@@ -67,19 +67,19 @@ export const roles = [
     'Shoot For Arts',
     'Founder, Developer & Creative Director',
     '2023 to present',
-    'I build the booking flow clients use to schedule shoots and the tools I use to organize galleries and track invoices.',
+    'I build the tools I use between shoots, from a calendar that checks for scheduling conflicts to a gallery editor that loads photos a page at a time.',
   ],
   [
     'Blackhurst Cultural Centre',
     'Web Developer',
     'July to December 2025',
-    'I worked with staff to connect stories, street views and audio to stops on the map. I documented the publishing APIs and release process, then continued contributing to the tour after the role ended.',
+    'I built the tour map and an editor for staff to attach photos and audio to each stop. In 2026, after the role ended, I added batch loading for media and fixed navigation on smaller screens.',
   ],
   [
     'Interac Corp',
     'Product Management Intern',
     'July to August 2024',
-    'I mapped product workflows and wrote requirements so business and engineering teams could agree on what to build and flag open questions.',
+    'I prepared a product requirements document and took part in meetings with representatives from several banks.',
   ],
 ];
 export const additional = [
