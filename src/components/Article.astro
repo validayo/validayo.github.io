@@ -1,5 +1,6 @@
 ---
 import Link from './Link.astro';
+import Arrow from './Arrow.astro';
 import Layout from './Layout.astro';
 interface Props {
   frontmatter: {
@@ -19,7 +20,10 @@ const slug = project && Astro.url.pathname.split('/')[1];
   description={description}
 >
   <article class="story" data-project={slug}>
-    <a href={slug ? '/#' + slug : '/'}>← {project ? 'Selected work' : 'Home'}</a>
+    <a href={slug ? '/#' + slug : '/'}>
+      <Arrow direction="left" />
+      {project ? 'Selected work' : 'Home'}
+    </a>
     <div class="kicker">{project ? project + ' / Case study' : 'Engineering notes'}</div>
     <h1>{title}</h1>
     <p class="intro">{description}</p>
@@ -27,7 +31,10 @@ const slug = project && Astro.url.pathname.split('/')[1];
     <slot />
     <div class="links">
       {link && <Link href={link}>{action}</Link>}
-      <a href="/#work">All projects →</a>
+      <a href="/#work">
+        All projects
+        <Arrow direction="right" />
+      </a>
     </div>
   </article>
 </Layout>

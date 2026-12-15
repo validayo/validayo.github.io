@@ -186,14 +186,21 @@ button {
   flex-wrap: wrap;
   gap: 0 24px;
 }
-.arrow,
-.up span,
-.download span {
-  color: var(--accent);
+.arrow {
+  flex: none;
+  vertical-align: -0.2em;
   margin-left: 6px;
-  font:
-    1.05rem/1 Arial,
-    sans-serif;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.arrow.leading {
+  margin: 0 6px 0 0;
+}
+:is(.link, .up, .download) .arrow {
+  color: var(--accent);
 }
 .link:not(.preview):hover,
 .up:hover,

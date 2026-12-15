@@ -1,4 +1,5 @@
 ---
+import Arrow from './Arrow.astro';
 interface Props {
   href: string;
   label?: string;
@@ -17,10 +18,6 @@ const separate = pdf || /^https?:/.test(href);
 >
   <slot />
   {label && <span class="sr">{label}</span>}
-  {!image && (
-    <span aria-hidden="true" class="arrow">
-      {separate ? '↗' : '→'}
-    </span>
-  )}
+  {!image && <Arrow direction={separate ? 'external' : 'right'} />}
   {separate && <span class="sr"> (opens in a new tab)</span>}
 </a>

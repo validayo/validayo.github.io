@@ -2,6 +2,7 @@
 import '../styles.css';
 import bodyFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
 import Link from './Link.astro';
+import Arrow from './Arrow.astro';
 import HeaderTools from './HeaderTools.astro';
 import { github, linkedin } from '../data';
 interface Props {
@@ -92,6 +93,11 @@ const home = Astro.url.pathname === '/' ? '' : '/';
     </script>
   </head>
   <body id="top">
+    <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+      <defs>
+        <path id="direction-arrow" d="M3 10h14m-5.5-5.5L17 10l-5.5 5.5" />
+      </defs>
+    </svg>
     <a class="skip" href="#main" tabindex="0">
       Skip to content
     </a>
@@ -147,7 +153,8 @@ const home = Astro.url.pathname === '/' ? '' : '/';
         </div>
       </div>
       <a class="up" href="#top">
-        Back to top <span aria-hidden="true">↑</span>
+        Back to top
+        <Arrow direction="up" />
       </a>
     </footer>
   </body>

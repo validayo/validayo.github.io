@@ -32,7 +32,7 @@ The first entry in `src/recordings.json` is the primary player. The others remai
 - `src/components/Wheel.astro` models the wheel with 12 diameters and a top-to-bottom sensor scan. The first visible scan runs once, unless the visitor interacts first or prefers reduced motion. Leaving the viewport ends playback. Check both directions, manual steps and the zero-time setting when changing the model.
 - The aperture, compact header and sharing fallbacks live in `src/components/HeaderTools.astro` and `src/styles.css`. Sharing uses the current page without query parameters. Local preview links only work on the same computer.
 - To write another case study, follow `src/pages/counterturn.md` and link its route in the project data. For a genuine engineering note, create `src/pages/notes/` and add a Markdown file with frontmatter fields `title`, `description` and `layout: ../../components/Article.astro`. The homepage lists notes only when one exists. Use a trailing slash for internal page links.
-- Replace `public/Ayodeji-Adigun.pdf` with a reviewed public résumé. Both links use that file. Update `public/share.jpg` if the introduction changes.
+- Replace `public/Ayodeji-Adigun.pdf` with a reviewed public resume. Both links use that file. Update `public/share.jpg` if the introduction changes.
 - The bundled fonts are DM Sans and Newsreader via Fontsource. Their OFL licenses ship with the installed packages. Photography and film belong to Ayodeji Adigun. Project imagery includes the Counterturn workbench and public pages from Shoot For Arts and Welcome to Blackhurst. Map imagery retains Mapbox and OpenStreetMap attribution.
 
 ## Deployment

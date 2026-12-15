@@ -1,6 +1,7 @@
 ---
 import Layout from '../components/Layout.astro';
 import Link from '../components/Link.astro';
+import Arrow from '../components/Arrow.astro';
 import Project from '../components/Project.astro';
 import Wheel from '../components/Wheel.astro';
 import { github, linkedin, projects, roles, additional, education, skills } from '../data';
@@ -36,7 +37,7 @@ const notes = Object.values(
       </p>
       <div class="links">
         <Link href="/Ayodeji-Adigun.pdf" pdf>
-          Résumé (PDF)
+          Resume
         </Link>
         <Link href={github}>GitHub</Link>
         <Link href={linkedin}>LinkedIn</Link>
@@ -116,7 +117,8 @@ const notes = Object.values(
     <div>
       <h2>Technical skills</h2>
       <a class="download" href="/Ayodeji-Adigun.pdf" download>
-        Download résumé (PDF) <span aria-hidden="true">↓</span>
+        Download resume
+        <Arrow direction="down" />
       </a>
     </div>
     <div>

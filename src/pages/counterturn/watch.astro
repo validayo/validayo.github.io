@@ -2,6 +2,7 @@
 import recordings from '../../recordings.json';
 import Layout from '../../components/Layout.astro';
 import Link from '../../components/Link.astro';
+import Arrow from '../../components/Arrow.astro';
 import Recording from '../../components/Recording.astro';
 const files = import.meta.glob<string>('../../captions/*.vtt', {
   import: 'default',
@@ -41,7 +42,10 @@ const downloads = videos
 >
   <article class="screening">
     <div class="links">
-      <a href="/#counterturn">← Selected work</a>
+      <a href="/#counterturn">
+        <Arrow direction="left" />
+        Selected work
+      </a>
       <Link href="/counterturn/">Case study</Link>
     </div>
     <h1>Counterturn</h1>
@@ -52,7 +56,12 @@ const downloads = videos
             {title} <span>· {duration}</span>
           </h2>
           {index === 0 &&
-            videos.slice(1).map((other) => <a href={'#' + other.id}>{other.title} ↓</a>)}
+            videos.slice(1).map((other) => (
+              <a href={'#' + other.id}>
+                {other.title}
+                <Arrow direction="down" />
+              </a>
+            ))}
         </div>
         <button hidden class="poster" type="button">
           <img width={width} height={height} src={'/recordings/' + id + '.webp'} alt="" />
