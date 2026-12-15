@@ -1,0 +1,136 @@
+---
+import Layout from '../components/Layout.astro';
+import Link from '../components/Link.astro';
+import Project from '../components/Project.astro';
+import Wheel from '../components/Wheel.astro';
+import { github, linkedin, projects, roles, additional, education, skills } from '../data';
+const notes = Object.values(
+  import.meta.glob<{ frontmatter: { title: string }; url: string }>('./notes/*.md', {
+    eager: true,
+  }),
+);
+---
+
+<Layout
+  title="Ayodeji Adigun · Software Developer & Creative Technologist"
+  description="I’m Ayo, a software developer, photographer and filmmaker in Toronto. Explore my work in backend engineering, applied AI and interactive storytelling."
+>
+  <section class="hero" aria-label="Introduction">
+    <img
+      class="portrait"
+      width="600"
+      height="750"
+      src="/images/ayo.webp"
+      alt="Ayodeji Adigun"
+      fetchpriority="high"
+    />
+    <div class="bio">
+      <h1>
+        Hey, I’m <em>Ayo.</em>
+      </h1>
+      <p class="lead">I’m a software developer and creative technologist based in Toronto.</p>
+      <p>
+        I built the booking and payment backend for my photography business. At Statera, I
+        prototyped a meeting transcription tool in Python. I also make films and{' '}
+        <a href="#experiment">little experiments</a>.
+      </p>
+      <div class="links">
+        <Link href="/Ayodeji-Adigun.pdf" pdf>
+          Résumé (PDF)
+        </Link>
+        <Link href={github}>GitHub</Link>
+        <Link href={linkedin}>LinkedIn</Link>
+      </div>
+    </div>
+  </section>
+  <section id="work">
+    <h2 class="work-title">Selected work</h2>
+    <div class="projects">
+      {projects.map((project) => (
+        <Project project={project} />
+      ))}
+    </div>
+  </section>
+  <Wheel />
+  {notes.length > 0 && (
+    <section class="chapter">
+      <h2>Engineering notes</h2>
+      <div>
+        {notes.map((n) => (
+          <p>
+            <a href={n.url}>{n.frontmatter.title}</a>
+          </p>
+        ))}
+      </div>
+    </section>
+  )}
+  <section class="chapter" id="experience">
+    <h2>Experience</h2>
+    <div>
+      {roles.map(([org, title, date, description]) => (
+        <article class="role">
+          <div>
+            <h3>{org}</h3>
+            <span>{date}</span>
+          </div>
+          <strong>{title}</strong>
+          <p>{description}</p>
+        </article>
+      ))}
+      <section class="research">
+        <h3>Research &amp; leadership</h3>
+        <p>
+          As a student leader and junior researcher at the Centre of Excellence for Black Student
+          Leadership, I paired quantitative analysis with Photovoice to study Black students’
+          experiences. I presented our findings at the BSSLP Annual Conference.
+        </p>
+        <p class="stack">April to October 2023 and April to October 2024</p>
+        <details>
+          <summary>Leadership and earlier roles</summary>
+          {additional.map(([org, role, dates, description]) => (
+            <div>
+              <strong>{role}</strong>
+              <p>
+                {org} · {dates}
+              </p>
+              {description && <p>{description}</p>}
+            </div>
+          ))}
+        </details>
+      </section>
+    </div>
+  </section>
+  <section class="chapter study" id="education">
+    <h2>Education</h2>
+    <div>
+      <h3>Ontario Tech University</h3>
+      <p>{education}</p>
+      <p class="stack">September 2024 to present</p>
+      <h3>Professional development</h3>
+      <p>DTTP · Applied AI &amp; No-Code Product Development Program</p>
+      <p class="stack">April to August 2025 · Certificate of Achievement issued August 8, 2025</p>
+      <p class="stack">WIL, Co.Lab, Riipen and Atila</p>
+    </div>
+  </section>
+  <section class="chapter tools" id="skills">
+    <div>
+      <h2>Technical skills</h2>
+      <a class="download" href="/Ayodeji-Adigun.pdf" download>
+        Download résumé (PDF) <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <div>
+      <dl>
+        {skills.map(([group, list]) => (
+          <div>
+            <dt>{group}</dt>
+            <dd>{list}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="explore">
+        I’m also exploring Rust, distributed systems, computer vision and signal processing.
+      </p>
+    </div>
+  </section>
+</Layout>

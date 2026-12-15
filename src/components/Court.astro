@@ -1,0 +1,253 @@
+---
+interface Props {
+  project: { alt: string; width: number; height: number; path?: string };
+}
+const { project } = Astro.props;
+---
+
+<figure id="court">
+  <a
+    class="preview"
+    href={project.path}
+    aria-label="Read the Suits & Struggles case study"
+    aria-describedby="court-description"
+  >
+    <img
+      class="wide"
+      src="/images/exhibition.webp"
+      width={project.width}
+      height={project.height}
+      alt={project.alt}
+      loading="lazy"
+    />
+    <img
+      class="print"
+      src="/images/game.webp"
+      width="544"
+      height="816"
+      alt="In the original photograph, the ball is just above the rim."
+      loading="lazy"
+    />
+  </a>
+  <figcaption>
+    <span aria-live="polite" aria-atomic="true">
+      The game<span class="medium"> · Reconstructed court</span>
+      <span id="court-description" class="sr">
+        {project.alt} In my photograph, the ball is just above the rim.
+      </span>
+    </span>
+    <button hidden type="button">
+      <span class="finder" aria-hidden="true">
+        <svg viewBox="0 0 60 44" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M1 14V1H14 M46 1H59V14 M59 30V43H46 M14 43H1V30" />
+        </svg>
+      </span>
+      <svg
+        class="control-icon"
+        width="18"
+        height="18"
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        aria-hidden="true"
+      >
+        <g class="focus">
+          <path d="M2 7V3h4m8 0h4v4M2 13v4h4m8 0h4v-4" />
+          <circle cx="10" cy="10" r="3" />
+        </g>
+        <path class="return" d="M6 2 2 6l4 4M3 6h9a5 5 0 0 1 0 10H7" />
+      </svg>
+      <span class="cue">Reveal photograph</span>
+    </button>
+  </figcaption>
+</figure>
+<script is:inline>
+  {
+    const frame = document.getElementById('court');
+    const button = frame.querySelector('button');
+    const images = frame.querySelectorAll('img');
+    if (CSS.supports('clip-path', 'inset(0)') && CSS.supports('aspect-ratio', '5 / 3')) {
+      frame.classList.add('ready');
+      const checkImages = () => {
+        if ([...images].some((img) => img.complete && !img.naturalWidth)) {
+          frame.classList.remove('ready');
+          button.hidden = true;
+          return;
+        }
+        button.hidden = ![...images].every((img) => img.naturalWidth);
+      };
+      images.forEach((img) => {
+        img.addEventListener('load', checkImages, { once: true });
+        img.addEventListener('error', checkImages, { once: true });
+      });
+      checkImages();
+      // Browsers can defer a fully clipped photo indefinitely. Request it
+      // as the court approaches the viewport, even on a direct section link.
+      if ('IntersectionObserver' in window) {
+        const near = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            near.disconnect();
+            images[1].loading = 'eager';
+          },
+          { rootMargin: '500px' },
+        );
+        near.observe(frame);
+      } else images[1].loading = 'eager';
+      button.addEventListener('click', () => {
+        const photo = frame.classList.toggle('developed');
+        frame.querySelector('.cue').textContent = photo ? 'Return to court' : 'Reveal photograph';
+        frame.querySelector('.medium').textContent = photo
+          ? ' · Original photograph'
+          : ' · Reconstructed court';
+      });
+    }
+  }
+</script>
+<style>
+  figure {
+    position: relative;
+  }
+  .preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wide {
+    width: 70%;
+  }
+  .print {
+    width: 28%;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 48px;
+    margin: 0;
+  }
+  button {
+    min-height: 48px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .control-icon {
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+  .return,
+  .developed .focus {
+    display: none;
+  }
+  .developed .return {
+    display: block;
+  }
+  button:hover .cue,
+  button:focus-visible .cue {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+  button:active {
+    opacity: 1;
+  }
+  figure:not(.ready) .medium {
+    display: none;
+  }
+  .ready .preview {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 5/3;
+    background: #0b1113;
+  }
+  .ready img {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: auto;
+    height: 100%;
+    transform: translateX(-50%);
+  }
+  .ready .print {
+    transform-origin: 59% 32.6%;
+    transform: translateX(-50%) scale(1.16);
+    clip-path: inset(32.6% 5.7% 67.4% 8.2%);
+  }
+  .ready .wide {
+    transform-origin: 66.125% 32.6%;
+    clip-path: inset(0);
+  }
+  /* The rim is at (66.125%, 32.6%) on the court and (59%, 32.6%) in the print.
+     The 2:3 print covers 40% of the 5:3 still at the same height. */
+  .finder {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    left: 66.125%;
+    top: calc((100% - 48px) * 0.326);
+    width: max(52px, 8.5%);
+    min-height: 48px;
+    transform: translate(-50%, -50%);
+    color: white;
+  }
+  .finder svg {
+    width: 100%;
+    filter: drop-shadow(0 1px 2px #000);
+  }
+  button:hover .finder,
+  button:focus-visible .finder {
+    color: #ffe8ab;
+  }
+  .developed .finder {
+    visibility: hidden;
+  }
+  .developed .wide {
+    transform: translateX(-62.5%) scale(1.16);
+    clip-path: inset(0 19.82% 0 45.86%);
+  }
+  .developed .print {
+    clip-path: inset(0);
+    transform: translateX(-50%);
+  }
+  @media (max-width: 760px) {
+    .ready .preview {
+      aspect-ratio: 1.1;
+    }
+    .finder {
+      left: 74.43%;
+      width: max(48px, 13%);
+    }
+    .medium {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ready .wide {
+      transition:
+        transform 0.53s cubic-bezier(0.57, 0, 0.19, 1) 0.35s,
+        clip-path 0.53s cubic-bezier(0.57, 0, 0.19, 1) 0.35s;
+    }
+    .developed .wide {
+      transition-delay: 0s;
+    }
+    .ready .print {
+      transition:
+        clip-path 0.4s cubic-bezier(0.5, 0, 0.19, 1),
+        transform 0.4s cubic-bezier(0.5, 0, 0.19, 1);
+    }
+    .developed .print {
+      transition-delay: 0.44s;
+      transition-duration: 0.51s;
+    }
+    .ready .finder {
+      transition: visibility 0s 0.88s;
+    }
+    .developed .finder {
+      transition: none;
+    }
+  }
+</style>

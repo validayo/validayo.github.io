@@ -1,0 +1,165 @@
+<div class="tools-nav">
+  <button id="theme" aria-label="Dark theme" aria-pressed="false">
+    <svg aria-hidden="true" width="27" height="27" viewBox="-14 -14 28 28">
+      <defs>
+        <clipPath id="iris-ring">
+          <circle r="10.5" />
+        </clipPath>
+      </defs>
+      <circle r="12.25" stroke="currentColor" stroke-width="1.25" fill="none" />
+      <g clip-path="url(#iris-ring)">
+        <g class="blades" stroke="var(--bg)" stroke-width=".85" fill="currentColor">
+          {[0, 60, 120, 180, 240, 300].map((angle) => (
+            <path
+              transform={'rotate(' + angle + ')'}
+              vector-effect="non-scaling-stroke"
+              d="M-2 -3.464H18V-18H6.39Z"
+            />
+          ))}
+        </g>
+      </g>
+    </svg>
+  </button>
+  <button id="share" aria-label="Share this page" title="Share this page">
+    <svg
+      aria-hidden="true"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M12 15V2m-5 5 5-5 5 5M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2" />
+    </svg>
+  </button>
+  <span id="notice" role="status" aria-live="polite"></span>
+  <div id="copy" hidden>
+    <label for="url">Copy this link manually</label>
+    <input id="url" readonly type="text" />
+    <button type="button">Close</button>
+  </div>
+</div>
+
+<script is:inline>
+  {
+    const button = document.getElementById('theme');
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const refresh = () => {
+      const dark =
+        (document.documentElement.dataset.theme || (system.matches ? 'dark' : 'light')) === 'dark';
+      button.setAttribute('aria-pressed', String(dark));
+      document
+        .querySelectorAll('meta[name="theme-color"]')
+        .forEach((m) => (m.content = dark ? '#19191b' : '#faf9f6'));
+      button.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    };
+    button.onclick = () => {
+      document.documentElement.classList.add('shifting');
+      setTimeout(() => document.documentElement.classList.remove('shifting'), 320);
+      const theme = button.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {}
+      refresh();
+    };
+    system.addEventListener('change', refresh);
+    refresh();
+    window.addEventListener('pageshow', () => {
+      try {
+        const mode = localStorage.getItem('theme');
+        if (mode) document.documentElement.dataset.theme = mode;
+      } catch {}
+      refresh();
+    });
+  }
+  {
+    const bar = document.querySelector('.mast'),
+      share = document.getElementById('share'),
+      notice = document.getElementById('notice'),
+      manual = document.getElementById('copy'),
+      address = document.getElementById('url');
+    let last = scrollY,
+      timer;
+    function positionBar() {
+      const y = Math.max(0, scrollY);
+      if (y < 115) {
+        bar.classList.remove('compact', 'tucked');
+      } else if (Math.abs(y - last) > 10 || !bar.classList.contains('compact')) {
+        bar.classList.add('compact');
+        bar.classList.toggle('tucked', y >= last);
+      } else return;
+      last = y;
+    }
+    positionBar();
+    addEventListener('scroll', positionBar, { passive: true });
+    function tell(text) {
+      clearTimeout(timer);
+      notice.textContent = text;
+      timer = setTimeout(() => (notice.textContent = ''), 3200);
+    }
+    function closeCopy() {
+      manual.hidden = true;
+      share.focus({ preventScroll: true });
+    }
+    manual.querySelector('button').addEventListener('click', closeCopy);
+    bar.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !manual.hidden) closeCopy();
+    });
+    manual.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !manual.contains(e.relatedTarget) && e.relatedTarget !== share)
+        manual.hidden = true;
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (!manual.hidden && !bar.contains(e.target)) manual.hidden = true;
+    });
+    share.addEventListener('click', async () => {
+      if (!manual.hidden) {
+        closeCopy();
+        return;
+      }
+      if (location.protocol === 'file:') {
+        tell('Open the local web preview to share a link.');
+        return;
+      }
+      notice.textContent = '';
+      const url = new URL(location.pathname, location.origin);
+      if (document.querySelector('.missing')) url.pathname = '/';
+      const target = document.querySelector('main :target, footer:target');
+      if (target && target.id !== 'top' && target.id !== 'main') {
+        const rect = target.getBoundingClientRect();
+        if (rect.top < innerHeight && rect.bottom > 0) url.hash = target.id;
+      }
+      const data = { title: document.title, url: url.href };
+      try {
+        if (navigator.share && (!navigator.canShare || navigator.canShare(data))) {
+          await navigator.share(data);
+          tell('Shared');
+          return;
+        }
+      } catch (error) {
+        if (error.name === 'AbortError') {
+          tell('Sharing cancelled');
+          return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url.href);
+        tell(
+          ['127.0.0.1', 'localhost'].includes(location.hostname)
+            ? 'Local preview link copied'
+            : 'Link copied',
+        );
+      } catch {
+        notice.textContent = '';
+        manual.hidden = false;
+        address.value = url.href;
+        address.focus({ preventScroll: true });
+        address.select();
+      }
+    });
+  }
+</script>

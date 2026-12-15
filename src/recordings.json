@@ -1,0 +1,22 @@
+[
+  {
+    "id": "demo",
+    "title": "Demo",
+    "duration": "1:04",
+    "width": 1920,
+    "height": 1080,
+    "narrated": false,
+    "release": "v0.1.0",
+    "sha256": "9ee22a29d70046b1e3586f615af8ee4c67801c0a9511d1775722cbb87f8d786e"
+  },
+  {
+    "id": "technical",
+    "title": "Technical walkthrough",
+    "duration": "3:32",
+    "width": 1920,
+    "height": 1200,
+    "narrated": false,
+    "release": "v0.1.0",
+    "sha256": "c54645edf6428560a6aeb1d8c5a7e5441652a2d15f92a12140e92437e9d8f19a"
+  }
+]

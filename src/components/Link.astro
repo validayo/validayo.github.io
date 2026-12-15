@@ -1,0 +1,26 @@
+---
+interface Props {
+  href: string;
+  label?: string;
+  image?: boolean;
+  pdf?: boolean;
+}
+const { href, label, image = false, pdf = false } = Astro.props;
+const separate = pdf || /^https?:/.test(href);
+---
+
+<a
+  href={href}
+  target={separate ? '_blank' : undefined}
+  rel={separate ? 'noopener noreferrer' : undefined}
+  class:list={['link', { preview: image }]}
+>
+  <slot />
+  {label && <span class="sr">{label}</span>}
+  {!image && (
+    <span aria-hidden="true" class="arrow">
+      {separate ? '↗' : '→'}
+    </span>
+  )}
+  {separate && <span class="sr"> (opens in a new tab)</span>}
+</a>

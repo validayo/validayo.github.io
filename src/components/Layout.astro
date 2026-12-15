@@ -1,0 +1,154 @@
+---
+import '../styles.css';
+import bodyFont from '@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2?url';
+import Link from './Link.astro';
+import HeaderTools from './HeaderTools.astro';
+import { github, linkedin } from '../data';
+interface Props {
+  title: string;
+  description: string;
+  missing?: boolean;
+}
+const { title, description, missing = false } = Astro.props;
+const canonical = new URL(missing ? '/404.html' : Astro.url.pathname, Astro.site);
+const home = Astro.url.pathname === '/' ? '' : '/';
+---
+
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {missing && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme:light)" />
+    <meta name="theme-color" content="#19191b" media="(prefers-color-scheme:dark)" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL('/share.jpg', Astro.site)} />
+    <meta
+      name="twitter:image:alt"
+      content="Portrait of Ayodeji Adigun, software developer and creative technologist in Toronto."
+    />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/share.jpg', Astro.site)} />
+    <meta
+      property="og:image:alt"
+      content="Portrait of Ayodeji Adigun, software developer and creative technologist in Toronto."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
+    <script is:inline>
+      try {
+        document.documentElement.classList.add('js');
+        const mode = localStorage.getItem('theme');
+        if (mode === 'light' || mode === 'dark') document.documentElement.dataset.theme = mode;
+      } catch {}
+      // Keep real document navigations. Pair just the two visible project frames.
+      function matchProject(event, other) {
+        const transition = event.viewTransition;
+        if (!transition) return;
+        // The outgoing document can become hidden before its snapshot is ready.
+        transition.ready.catch(() => {});
+        if (!other || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          transition.skipTransition();
+          return;
+        }
+        const path = new URL(other).pathname;
+        const frame =
+          path === '/'
+            ? document.querySelector('.story[data-project] figure a')
+            : [...document.querySelectorAll('.project[id] a.preview')].find(
+                (a) => a.pathname === path,
+              );
+        const box = frame?.getBoundingClientRect();
+        if (!box || box.bottom <= 0 || box.top >= innerHeight) {
+          transition.skipTransition();
+          return;
+        }
+        frame.classList.add('matching');
+        const clear = () => frame.classList.remove('matching');
+        transition.finished.then(clear, clear);
+      }
+      window.addEventListener('pageswap', (e) => matchProject(e, e.activation?.entry?.url));
+      window.addEventListener('pagereveal', (e) =>
+        matchProject(e, Reflect.get(window, 'navigation')?.activation?.from?.url),
+      );
+    </script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main" tabindex="0">
+      Skip to content
+    </a>
+    <header class="mast">
+      <a href="/" class="name">
+        <img src="/favicon.svg" alt="" width="33" height="30" />
+        Ayodeji Adigun
+      </a>
+      <nav aria-label="Main">
+        <a href={home + '#work'}>Work</a>
+        <a href={home + '#experience'}>Experience</a>
+        <a href={home + '#contact'}>Contact</a>
+      </nav>
+      <HeaderTools />
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer id="contact">
+      <img
+        class="behind"
+        src="/images/behind.webp"
+        width="660"
+        height="495"
+        loading="lazy"
+        alt="Ayo checking his camera outdoors."
+      />
+      <div>
+        <h2>Get in touch</h2>
+        <p>Have a role in mind or a question about my work? I’d love to hear from you.</p>
+        <p>
+          I’m also happy to trade recipes and music recommendations. I still experiment in the
+          kitchen. My DJ and guitar phases are on an extended break.
+        </p>
+        <div class="links">
+          <a class="link email" href="mailto:ayodejiadigun06@gmail.com">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              fill="none"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <rect x="2" y="5" width="20" height="14" rx="2.5" />
+              <path d="m3 6.5 8 6a1.7 1.7 0 0 0 2 0l8-6" />
+            </svg>
+            Email me
+          </a>
+          <Link href={linkedin}>LinkedIn</Link>
+          <Link href={github}>GitHub</Link>
+        </div>
+      </div>
+      <a class="up" href="#top">
+        Back to top <span aria-hidden="true">↑</span>
+      </a>
+    </footer>
+  </body>
+</html>

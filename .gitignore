@@ -1,0 +1,10 @@
+node_modules/
+.astro/
+dist/
+public/recordings/*.mp4
+.env*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

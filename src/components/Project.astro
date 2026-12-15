@@ -1,0 +1,46 @@
+---
+import { projects } from '../data';
+import Link from './Link.astro';
+import Court from './Court.astro';
+interface Props {
+  project: (typeof projects)[number];
+}
+const { project: p } = Astro.props;
+---
+
+<article class={'project ' + p.image} id={p.path?.split('/')[1]}>
+  <div class="description">
+    <h3>{p.title}</h3>
+    <p>{p.summary}</p>
+    <p class="stack">{p.stack}</p>
+    <div class="links">
+      {p.watch && (
+        <Link href={p.watch} label=" of Counterturn">
+          Watch demo
+        </Link>
+      )}
+      {p.path && (
+        <Link href={p.path} label={' for ' + p.title}>
+          Case study
+        </Link>
+      )}
+      <Link href={p.external}>{p.action}</Link>
+    </div>
+  </div>
+  {p.image === 'exhibition' && p.path ? (
+    <Court project={p} />
+  ) : (
+    <figure>
+      <Link href={p.path || p.external} image label={'Explore ' + p.title}>
+        <img
+          width={p.width}
+          height={p.height}
+          alt={p.alt}
+          src={'/images/' + p.image + '.webp'}
+          loading={p.path === '/counterturn/' ? 'eager' : 'lazy'}
+        />
+      </Link>
+      {p.caption && <figcaption>{p.caption}</figcaption>}
+    </figure>
+  )}
+</article>

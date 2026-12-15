@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 40">
+ <g id="wing">
+  <path d="M21.6 23C17 13 13 6 4 3Q.5 2 1 7C1.8 18 6 23 13 23C3 25 9 39 15 36Q20 34 21.6 23Z" fill="#2762c7"/>
+  <path d="M18 22C15 16 10 12 5 10M18 25L13 31" stroke="#a1ceff" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+ </g>
+ <use href="#wing" transform="translate(44 0) scale(-1 1)"/>
+ <path d="M18 9C21 13 22 17 22 24Q22 14 26 9" fill="none" stroke="#3276de" stroke-linecap="round" stroke-width="1.8"/>
+ <ellipse cx="22" cy="23" rx="1.65" ry="7" fill="#133570"/>
+</svg>

@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.308
+Retry pressure — 48 payments arrive together. The database is down for the first 500 ms.
+
+00:00:06.308 --> 00:00:13.702
+The failure — With a 1 ms delay, five retries run out before service returns. All 48 payments are unresolved.
+
+00:00:13.702 --> 00:00:18.189
+Intervene at 5 ms — Eight attempts are already active. Their work and any scheduled retries stay intact.
+
+00:00:18.189 --> 00:00:23.817
+Same retry budget — Keep five retries. Change future waits to exponential backoff starting at 60 ms.
+
+00:00:23.817 --> 00:00:32.224
+What recovery means — All 48 refunds settle. No reservation survives the deadline.
+
+00:00:32.224 --> 00:00:40.776
+Explore alternatives — Return to the same checkpoint. Compare capacity, wait policies and retry budgets.
+
+00:00:40.776 --> 00:00:47.140
+Filter by correctness — Rejected runs cannot join the frontier. Remaining trade-offs apply only to this simulation.
+
+00:00:47.140 --> 00:00:50.766
+Independent evidence — Open one archived PostgreSQL comparison. It does not validate the custom branches.
+
+00:00:50.766 --> 00:00:54.724
+Close on timing — Forecast 504.67 ms. Observed 505.92 ms. The p95 error was just 0.25%.
+
+00:00:54.724 --> 00:01:00.286
+Different financial outcome — Six confirmations versus seven. The forecast overstated refunds by $34.71.
+
+00:01:00.286 --> 00:01:04.440
+Recommendation withheld — Two required groups failed. No policy qualified for an operational recommendation.
