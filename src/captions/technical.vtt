@@ -1,61 +1,61 @@
 WEBVTT
 
 00:00:00.000 --> 00:00:11.588
-A clean start — No database or private replay is loaded. New experiment opens the synthetic designer.
+A clean start · No database or private replay is loaded. New experiment opens the synthetic designer.
 
 00:00:11.588 --> 00:00:22.664
-Two failure modes — A stale read can admit conflicting writes. Retry exhaustion leaves obligations open.
+Two failure modes · A stale read can admit conflicting writes. Retry exhaustion leaves obligations open.
 
 00:00:22.664 --> 00:00:29.326
-Retry pressure — 48 payments arrive together. The database is down for the first 500 ms.
+Retry pressure · 48 payments arrive together. The database is down for the first 500 ms.
 
 00:00:29.326 --> 00:00:38.592
-The observation window — The first preview ends with work pending. A longer window reveals exhausted attempts.
+The observation window · The first preview ends with work pending. A longer window reveals exhausted attempts.
 
 00:00:38.592 --> 00:00:47.333
-The failure — With a 1 ms delay, five retries run out before service returns. All 48 payments are unresolved.
+The failure · With a 1 ms delay, five retries run out before service returns. All 48 payments are unresolved.
 
 00:00:47.333 --> 00:01:06.043
-Inspect the exact event — The overview groups 576 events. The selector and event list retain individual IDs.
+Inspect the exact event · The overview groups 576 events. The selector and event list retain individual IDs.
 
 00:01:06.043 --> 00:01:12.925
-Intervene at 5 ms — Eight attempts are already active. Their work and any scheduled retries stay intact.
+Intervene at 5 ms · Eight attempts are already active. Their work and any scheduled retries stay intact.
 
 00:01:12.925 --> 00:01:21.196
-Same retry budget — Keep five retries. Change future waits to exponential backoff starting at 60 ms.
+Same retry budget · Keep five retries. Change future waits to exponential backoff starting at 60 ms.
 
 00:01:21.196 --> 00:01:33.566
-What recovery means — All 48 refunds settle. No reservation survives the deadline.
+What recovery means · All 48 refunds settle. No reservation survives the deadline.
 
 00:01:33.566 --> 00:01:44.929
-Explore alternatives — Return to the same checkpoint. Compare capacity, wait policies and retry budgets.
+Explore alternatives · Return to the same checkpoint. Compare capacity, wait policies and retry budgets.
 
 00:01:44.929 --> 00:01:52.344
-Stop a running search — A cancelled search retains its finished rows. The frontier is still partial.
+Stop a running search · A cancelled search retains its finished rows. The frontier is still partial.
 
 00:01:52.344 --> 00:02:00.220
-Filter by correctness — Rejected runs cannot join the frontier. Remaining trade-offs apply only to this simulation.
+Filter by correctness · Rejected runs cannot join the frontier. Remaining trade-offs apply only to this simulation.
 
 00:02:00.220 --> 00:02:17.531
-Competing orders — Inventory allocation uses three items, one replenishment and expiring reservations.
+Competing orders · Inventory allocation uses three items, one replenishment and expiring reservations.
 
 00:02:17.531 --> 00:02:27.779
-Protect existing holds — The worker target changes at 8 ms. Only future orders use the new rule and lifetime.
+Protect existing holds · The worker target changes at 8 ms. Only future orders use the new rule and lifetime.
 
 00:02:27.779 --> 00:02:44.242
-Inventory results — Full orders rise from 1 to 11. Two more orders ship partially. This is simulated fulfilment.
+Inventory results · Full orders rise from 1 to 11. Two more orders ship partially. This is simulated fulfilment.
 
 00:02:44.242 --> 00:03:00.366
-Branch again — Drain to one worker. The lineage keeps the original and both continuations.
+Branch again · Drain to one worker. The lineage keeps the original and both continuations.
 
 00:03:00.366 --> 00:03:06.830
-Independent evidence — Open one archived PostgreSQL comparison. It does not validate the custom branches.
+Independent evidence · Open one archived PostgreSQL comparison. It does not validate the custom branches.
 
 00:03:06.830 --> 00:03:12.325
-Close on timing — Forecast 504.67 ms. Observed 505.92 ms. The p95 error was just 0.25%.
+Close on timing · Forecast 504.67 ms. Observed 505.92 ms. The p95 error was just 0.25%.
 
 00:03:12.325 --> 00:03:25.976
-Different financial outcome — Six confirmations versus seven. The forecast overstated refunds by $34.71.
+Different financial outcome · Six confirmations versus seven. The forecast overstated refunds by $34.71.
 
 00:03:25.976 --> 00:03:31.560
-Recommendation withheld — Two required groups failed. No policy qualified for an operational recommendation.
+Recommendation withheld · Two required groups failed. No policy qualified for an operational recommendation.
