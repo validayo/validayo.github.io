@@ -1,8 +1,8 @@
 ---
 layout: ../components/Article.astro
 project: Shoot For Arts
-title: Who gets the last open hour?
-description: Two clients can see the same opening on my photography calendar. How do I make sure only one of them pays for it?
+title: What did we agree to?
+description: When I book a shoot, the date, price and payment terms have to agree across my calendar, the contract and the invoice. I built Shoot For Arts to keep track of all three.
 link: https://shootforarts.com/contact/book
 action: See the booking flow
 ---
@@ -12,7 +12,17 @@ action: See the booking flow
 <figcaption>Available starts reflect the package length. The summary distinguishes the retainer from the remaining balance. No appointment has been reserved at this point.</figcaption>
 </figure>
 
-I built Shoot For Arts to run my photography business. On the public site, clients can choose a service and package, see available times and review a price estimate. My admin tools connect the calendar to contracts, invoices and payment records. I also use them to organize galleries.
+## One request, two drafts
+
+A client might agree to pay the balance when the photos are ready. That’s a condition, not a date. If I put a fixed deadline on the invoice, I’ve changed the deal.
+
+I built an AI-assisted editor that extracts the details of a request and prepares both drafts. I can compare corrections before applying them. The backend checks the amounts and payment terms, rejects an outdated approval and saves the approved pair in one PostgreSQL transaction. I tested this workflow locally with synthetic requests. Sending and signing are separate steps.
+
+## Keeping the signed version intact
+
+Once someone signs, I need to reproduce exactly what they saw. I render the PDF from a snapshot of the wording, dates and signatures captured at signing. A revision gets its own history entry and leaves the signed copy alone.
+
+I checked pagination and signature placement across 29 synthetic agreements totalling 106 pages. The local Chrome checks compared print previews with downloads where available.
 
 <figure>
 <a href="/images/booking.webp"><img src="/images/booking.webp" alt="Public Shoot For Arts booking form with session choices and an empty booking summary." width="1300" height="841" /></a>
@@ -23,7 +33,7 @@ I built Shoot For Arts to run my photography business. On the public site, clien
 
 A visitor might leave the booking tab open while they check with a friend. By the time they come back, someone else could have booked part of that interval. Even two different start times can overlap if one shoot runs long enough.
 
-I moved the reservation decision into PostgreSQL. The React interface shows candidate times. When someone starts checkout, the backend checks availability again and asks the database to reserve the interval. Direct bookings and invoice checkout go through the same decision.
+I moved the reservation decision into PostgreSQL. The React interface shows candidate times. When someone starts checkout, the backend checks availability again and asks the database to reserve the interval. Direct bookings and invoice checkout use the same check. In a test with two concurrent requests for the same slot, only one succeeded.
 
 That gives me a place to resolve competing requests before taking payment. There’s a cost to holding a slot. Someone who closes the tab can block another client, so the hold has to expire. Before releasing it, the system needs to check whether a payment is still in progress.
 
@@ -31,13 +41,11 @@ That gives me a place to resolve competing requests before taking payment. There
 
 Stripe can deliver the same event more than once. If every delivery reduced the invoice balance, a single deposit could look like two payments.
 
-I made the payment update idempotent. The backend recognizes an event it has already processed and keeps the payment record, reservation and balance consistent. I tested both checkout paths with Stripe’s sandbox and replayed the event. Each path ended with one cleared deposit, one booking and the expected outstanding balance.
+I record the payment and update the invoice in one PostgreSQL transaction. If processing stops partway through, the next delivery can retry without counting a completed payment twice. I tested both checkout paths with Stripe’s sandbox and replayed the event. Each path ended with one cleared deposit, one booking and the expected outstanding balance.
 
 ## What a cheque changes
 
-A cheque introduces a different problem. Once I have it in hand, I don’t want to send a reminder asking for the money again. I also can’t count it as paid until it clears.
-
-I separated the amount reserved by a pending receipt from the amount credited to the invoice. A pending cheque pauses reminders. Only a cleared receipt reduces the balance. I also save the accepted payment methods on each invoice, so editing my defaults won’t quietly change the instructions a client already received.
+A cheque in hand should pause reminders, but it shouldn’t reduce the outstanding balance until it clears. I track pending receipts separately from cleared payments and save the accepted payment methods on each invoice. Changing my defaults leaves existing instructions intact.
 
 ## What I verified in production
 
