@@ -2,7 +2,7 @@
 layout: ../components/Article.astro
 project: Shoot For Arts
 title: Who gets the last open hour?
-description: When two people see the same opening on my photography calendar, both can be looking at accurate information. I still have only one camera operator. It’s me.
+description: Two clients can see the same opening on my photography calendar. How do I make sure only one of them pays for it?
 link: https://shootforarts.com/contact/book
 action: See the booking flow
 ---

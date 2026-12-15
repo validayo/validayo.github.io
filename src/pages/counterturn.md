@@ -2,7 +2,7 @@
 layout: ../components/Article.astro
 project: Counterturn
 title: What counts as recovery?
-description: In one of my simulations, every payment was accounted for and nobody got a booking. I wanted to understand how a recovery strategy could do both.
+description: In one simulation, the booking service refunded all 48 payments but confirmed no bookings. What did the retries actually fix?
 link: https://github.com/validayo/counterturn
 action: Source code
 ---

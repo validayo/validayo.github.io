@@ -20,7 +20,7 @@ The exhibition is about Black masculinity, brotherhood and care. I wanted to giv
 
 Pick “The game” on the court or use the matching text button. The camera moves toward the players, then the photograph fills the screen. Pick “A pause” and the same court gives you a different moment.
 
-I used React Three Fiber to keep a single Three.js scene mounted across the three locations. GSAP moves the camera between viewpoints. The renderer draws on demand, so a still scene doesn’t need to keep producing identical frames. That puts a little more responsibility on the animation code. Each camera move has to request fresh frames until it finishes.
+I used React Three Fiber to keep a single Three.js scene mounted across the three locations. GSAP moves the camera between viewpoints. The renderer draws on demand. Each camera move requests new frames until it finishes, then the scene can sit still without redrawing.
 
 <figure>
 <a href="/images/exhibit-photo.webp"><img loading="lazy" src="/images/exhibit-photo.webp" width="1188" height="756" alt="The game opens in the full-screen viewer, showing a jump shot on the real court." /></a>
@@ -38,3 +38,5 @@ Visitors who prefer reduced motion get the vertical sequence and can skip the ca
 Each place has its own ambient recording. I crossfade between them and lower the sound when a photograph opens. In the screening room, the ambience fades out so it won’t compete with the film’s soundtrack.
 
 The film waits for you to press play. When it ends, you can replay it or move on to the closing reflection.
+
+I directed and edited the film. Jayden Luczon shot it, Deri Hopkins narrated it and Adrianna Christie helped with creative direction and styling. The exhibition credits list the full cast and crew.

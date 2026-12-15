@@ -33,7 +33,7 @@ export const projects = [
   {
     title: 'Blackhurst Digital Tour',
     summary:
-      'I built a map of Toronto’s Black history with Blackhurst Cultural Centre. Visitors can explore in English or French, filter stops and play audio. I built an editor so staff can publish stories and update media.',
+      'I built a map of Toronto’s Black history with Blackhurst Cultural Centre. Visitors can explore in English or French, filter stops and play audio. The editor I built lets staff publish stories and update photos and audio.',
     stack: 'React, TypeScript, Mapbox GL JS, Supabase',
     image: 'blackhurst',
     width: 1106,
@@ -67,18 +67,18 @@ export const roles = [
     'Shoot For Arts',
     'Founder, Developer & Creative Director',
     '2023 to present',
-    'I design the client experience and build the admin tools I rely on between shoots, from organizing galleries to tracking outstanding balances.',
+    'I build the booking flow clients use to schedule shoots and the tools I use to organize galleries and track invoices.',
   ],
   [
     'Blackhurst Cultural Centre',
     'Web Developer',
-    'Jul to Dec 2025',
+    'July to December 2025',
     'I worked with staff to connect stories, street views and audio to stops on the map. I documented the publishing APIs and release process, then continued contributing to the tour after the role ended.',
   ],
   [
     'Interac Corp',
     'Product Management Intern',
-    'Jul to Aug 2024',
+    'July to August 2024',
     'I mapped product workflows and wrote requirements so business and engineering teams could agree on what to build and flag open questions.',
   ],
 ];
@@ -86,13 +86,13 @@ export const additional = [
   [
     'Blackhurst Cultural Centre',
     'Youth Program Coordination & Supervision',
-    'Jul to Aug 2026',
+    'July to August 2026',
     'As Summer Youth Assistant, I coordinated activities for the Arts & Culture and Transportation & Technology cohorts. I supervised and mentored young people in both groups.',
   ],
-  ['NSBE Ontario Tech University', 'VP of Marketing', 'Nov 2025 to present'],
+  ['NSBE Ontario Tech University', 'VP of Marketing', 'November 2025 to present'],
   ['First Baptist Church Toronto', 'Lead Livestream Director', 'May 2024 to present'],
-  ['Blackhurst Cultural Centre', 'Photography and media', 'Feb 2024 to Apr 2025'],
-  ['Toronto District School Board', 'Labour Relations Intern', 'Jul to Aug 2023'],
+  ['Blackhurst Cultural Centre', 'Photography and media', 'February 2024 to April 2025'],
+  ['Toronto District School Board', 'Labour Relations Intern', 'July to August 2023'],
 ];
 export const skills = [
   ['Languages', 'Python, TypeScript, JavaScript, C++, Java, SQL, HTML5, CSS3'],
