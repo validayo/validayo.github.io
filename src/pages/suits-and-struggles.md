@@ -2,7 +2,7 @@
 layout: ../components/Article.astro
 project: Suits & Struggles
 title: From the court to the photograph
-description: Three men in suits are playing basketball. In the photograph, the ball is already in the air. In the exhibition, you get to walk onto the court first.
+description: 'Suits & Struggles began with a contradiction: a suit can make someone look like they have everything together, even when nobody knows what they’re carrying.'
 link: https://suits.shootforarts.com/
 action: Enter the exhibition
 ---
@@ -12,11 +12,17 @@ action: Enter the exhibition
 <figcaption>In the opening scene, the game and a quiet moment on the sidelines are both available to explore.</figcaption>
 </figure>
 
-I photographed a game, an outdoor haircut and a call from a payphone. The suits stay on throughout. What changes is how the men relate to each other, from the ease of playing together to the privacy of a conversation we can’t hear.
+Growing up, I saw suits as more than clothing. We wore them to church, funerals, celebrations, interviews, and moments when being taken seriously mattered. They represented dignity, ambition, belonging, and sometimes the pressure to appear stronger than we felt.
 
-The exhibition is about Black masculinity, brotherhood and care. I wanted to give visitors a little time in each place before showing them where I put the camera.
+For this series, I wanted to take that image beyond its usual setting. A basketball court, a haircut among friends, a payphone. Ordinary places where friendship, uncertainty, responsibility, and private struggles exist side by side.
 
-## One scene, two ways in
+These photographs are not just about hardship. They’re also about brotherhood, humour, care, and the moments that remind us we’re not carrying everything alone.
+
+I didn’t want to tell people exactly what to see in every photograph. I wanted to invite them to look beyond appearances, and perhaps recognize something of themselves.
+
+## Translating the photographs into a space
+
+I built the exhibition around the moment just before you see a photograph. I reconstructed the court, the haircut and the payphone in 3D so you can explore each place before discovering where I put the camera. The same 12 photographs also have a direct route through the gallery.
 
 Pick “The game” on the court or use the matching text button. The camera moves toward the players, then the photograph fills the screen. Pick “A pause” and the same court gives you a different moment.
 

@@ -4,14 +4,14 @@ export const projects = [
   {
     title: 'Counterturn',
     summary:
-      'I built a simulator to test how booking systems recover from outages. I replay the same failure with different retry delays, then check the predictions against PostgreSQL.',
+      'My simulator replays booking and inventory failures from a checkpoint. Running 18 recovery strategies in one worker cut the median wait from 3.53 seconds to 352 milliseconds in a local test.',
     stack: 'Python, TypeScript, React, PostgreSQL',
     image: 'timelines',
     width: 1758,
     height: 511,
     alt: 'Side-by-side timelines of the same simulated failure. Attempts cluster on the left and spread across the clock on the right.',
     caption:
-      'In this simulation, spacing out retries let all 48 refunds go through. By then, every reservation had expired.',
+      'Both timelines start from the same checkpoint. Spacing out retries let the service issue 48 refunds, but every reservation had expired.',
     path: '/counterturn/',
     external: github + '/counterturn',
     watch: '/counterturn/watch/',
@@ -20,20 +20,20 @@ export const projects = [
   {
     title: 'Shoot For Arts',
     summary:
-      'I built the platform I use to run my photography business. It connects bookings, contracts and payments. I also tested an AI assistant that drafts a contract and invoice from the same client request.',
+      'I built and deployed the platform I use to run my photography business. It drafts contracts and invoices for my review, manages bookings and reconciles Stripe payments.',
     stack: 'React, TypeScript, PostgreSQL, Supabase, Stripe',
     image: 'schedule',
-    width: 1240,
-    height: 963,
-    alt: 'Shoot For Arts session calendar with available times, a service summary and a retainer estimate.',
+    width: 1020,
+    height: 823,
+    alt: 'Document Assistant showing a proposed change to a synthetic agreement. A $5,500 quote splits into a $2,750 retainer and a $2,750 balance.',
     path: '/shoot-for-arts/',
-    external: 'https://shootforarts.com/contact/book',
-    action: 'Booking flow',
+    external: 'https://shootforarts.com/',
+    action: 'Visit site',
   },
   {
     title: 'Blackhurst Digital Tour',
     summary:
-      'I built a map of Toronto’s Black history with Blackhurst Cultural Centre. Visitors can explore in English or French, filter stops and play audio. The editor I built lets staff publish stories and update photos and audio.',
+      'I built this digital tour with Blackhurst Cultural Centre so people can explore Toronto’s Black history from anywhere. Visitors can search and filter 30 historic locations, browse photos and listen to guided narration in English or French.',
     stack: 'React, TypeScript, Mapbox GL JS, Supabase',
     image: 'blackhurst',
     width: 1106,
@@ -45,7 +45,7 @@ export const projects = [
   {
     title: 'Suits & Struggles',
     summary:
-      'I photographed a basketball game, a haircut and a phone call to explore Black masculinity, brotherhood and care. I rebuilt each setting in 3D so visitors can discover the photographs, move through the gallery and watch the film.',
+      'A suit can make someone look like they have everything together, even when nobody knows what they’re carrying. I turned my photographs and short film into a 3D exhibition about Black masculinity, brotherhood and care.',
     stack: 'Three.js, React Three Fiber, GSAP, Web Audio',
     image: 'exhibition',
     width: 1360,
@@ -61,25 +61,25 @@ export const roles = [
     'Statera',
     'Software Developer',
     'July 2026 to October 2026',
-    'Through the Black Founders Network BCAP Talent program, I built a Python prototype that transcribed recorded meetings and let reviewers correct who said what.',
+    'A transcript can get the words right and still credit the wrong speaker. Through the Black Founders Network BCAP Talent program, I built a Python prototype that matches speech to speaker turns by timestamp overlap. Reviewers can correct labels in Streamlit without changing the words or timing.',
   ],
   [
     'Shoot For Arts',
-    'Founder, Developer & Creative Director',
-    '2023 to present',
-    'I build the tools I use between shoots, from a calendar that checks for scheduling conflicts to a gallery editor that loads photos a page at a time.',
+    'Independent Full-Stack Developer',
+    '2025 to present',
+    'I integrated an LLM to extract services, prices and payment terms from a request. My editor flags conflicting amounts for review. After I approve the drafts, one PostgreSQL transaction saves the contract and invoice together.',
   ],
   [
     'Blackhurst Cultural Centre',
     'Web Developer',
     'July to December 2025',
-    'I built the tour map and an editor for staff to attach photos and audio to each stop. In 2026, after the role ended, I added batch loading for media and fixed navigation on smaller screens.',
+    'I built the interactive map in React and Mapbox and connected the staff editor to location and media APIs. Staff can publish stories, photos and recordings without editing code. In 2026, I added batch loading with a per-stop fallback and refined tablet navigation.',
   ],
   [
     'Interac Corp',
     'Product Management Intern',
     'July to August 2024',
-    'I prepared a product requirements document and took part in meetings with representatives from several banks.',
+    'I gathered input from business and engineering teams, mapped product workflows and wrote a product requirements document. I also took part in discussions with banking partners.',
   ],
 ];
 export const additional = [

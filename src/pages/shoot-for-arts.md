@@ -1,57 +1,68 @@
 ---
 layout: ../components/Article.astro
 project: Shoot For Arts
-title: What did we agree to?
-description: When I book a shoot, the date, price and payment terms have to agree across my calendar, the contract and the invoice. I built Shoot For Arts to keep track of all three.
-link: https://shootforarts.com/contact/book
-action: See the booking flow
+title: One shoot, two documents
+description: I run Shoot For Arts, a photography business. When I change a quote, I need the contract and invoice to agree without ever changing what a client already signed.
+link: https://shootforarts.com/
+action: Visit Shoot For Arts
 ---
 
 <figure>
-<a href="/images/schedule.webp"><img src="/images/schedule.webp" width="1240" height="963" alt="Public portrait booking calendar with open dates, a summary and an estimated retainer." /></a>
-<figcaption>Available starts reflect the package length. The summary distinguishes the retainer from the remaining balance. No appointment has been reserved at this point.</figcaption>
+<a href="/images/schedule.webp"><img src="/images/schedule.webp" width="1020" height="823" alt="Document Assistant proposing a $5,500 total and two $2,750 payments, with controls to discard or apply the change." /></a>
+<figcaption>A correction in my editor using a synthetic conference brief. Changing the quote from $5,000 to $5,500 also changes the retainer and balance. I can inspect the changes before applying them.</figcaption>
 </figure>
 
-## One request, two drafts
+## From a request to a pair of drafts
 
-A client might agree to pay the balance when the photos are ready. That’s a condition, not a date. If I put a fixed deadline on the invoice, I’ve changed the deal.
+“Pay the balance when the photos are ready” is a condition. A fixed deadline on the invoice would change the deal.
 
-I built an AI-assisted editor that extracts the details of a request and prepares both drafts. I can compare corrections before applying them. The backend checks the amounts and payment terms, rejects an outdated approval and saves the approved pair in one PostgreSQL transaction. I tested this workflow locally with synthetic requests. Sending and signing are separate steps.
+I used the OpenAI API to extract the parties, services, prices and payment terms from a request into editable fields. The backend checks the proposed amounts against the quote and flags conflicting terms. I can correct a field, compare the wording or undo the edit.
 
-## Keeping the signed version intact
-
-Once someone signs, I need to reproduce exactly what they saw. I render the PDF from a snapshot of the wording, dates and signatures captured at signing. A revision gets its own history entry and leaves the signed copy alone.
-
-I checked pagination and signature placement across 29 synthetic agreements totalling 106 pages. The local Chrome checks compared print previews with downloads where available.
+A proposed edit needs my approval. The server checks that the drafts still match the version I reviewed. It saves the pair in one PostgreSQL transaction and records a receipt so retrying a save can’t create a second pair. Sending and signing are separate decisions.
 
 <figure>
-<a href="/images/booking.webp"><img src="/images/booking.webp" alt="Public Shoot For Arts booking form with session choices and an empty booking summary." width="1300" height="841" /></a>
-<figcaption>A client starts with the type of shoot. The selected package sets the duration that the scheduler needs to fit.</figcaption>
+<a href="/images/document-pair.webp"><img loading="lazy" src="/images/document-pair.webp" width="1020" height="970" alt="The revised synthetic agreement with a 50% retainer due on booking and the balance due when the work is ready for delivery." /></a>
+<figcaption>After I apply the correction, the invoice and agreement are still drafts. The summary shows when each payment is due.</figcaption>
 </figure>
 
-## A calendar can be out of date
+## What survives a revision
 
-A visitor might leave the booking tab open while they check with a friend. By the time they come back, someone else could have booked part of that interval. Even two different start times can overlap if one shoot runs long enough.
+A signature belongs to a particular version. I preserve the wording, dates and signature marks at signing and render the PDF deterministically from that snapshot. A revision links back to its signed predecessor and gets its own audit entry. Downloads use the stored signed file and verify its contents.
 
-I moved the reservation decision into PostgreSQL. The React interface shows candidate times. When someone starts checkout, the backend checks availability again and asks the database to reserve the interval. Direct bookings and invoice checkout use the same check. In a test with two concurrent requests for the same slot, only one succeeded.
+I checked 29 synthetic agreements spanning 106 pages. Short clauses stay together when they fit, long sections can flow onto the next page, and the original signatures survive export. For a separate set of seven print and download comparisons, the file bytes matched in every pair.
 
-That gives me a place to resolve competing requests before taking payment. There’s a cost to holding a slot. Someone who closes the tab can block another client, so the hold has to expire. Before releasing it, the system needs to check whether a payment is still in progress.
+A timing bug turned up in a test for simultaneous revisions. The test assumed the first request would finish first, but either could finish generating its token first. I changed the assertion to check the rule that mattered. Exactly one revision could succeed, and the signed original had to remain unchanged.
 
-## A notification can arrive twice
+## Two clients, one time slot
 
-Stripe can deliver the same event more than once. If every delivery reduced the invoice balance, a single deposit could look like two payments.
+A calendar can be accurate when a client opens it and stale by checkout. Two sessions can also overlap even when their start times differ.
 
-I record the payment and update the invoice in one PostgreSQL transaction. If processing stops partway through, the next delivery can retry without counting a completed payment twice. I tested both checkout paths with Stripe’s sandbox and replayed the event. Each path ended with one cleared deposit, one booking and the expected outstanding balance.
+I moved reservation decisions into PostgreSQL. Both direct bookings and invoice checkout use the same overlap check. In a test with two independent connections competing for one slot, only one reservation succeeded.
 
-## What a cheque changes
+<figure>
+<a href="/images/booking.webp"><img loading="lazy" src="/images/booking.webp" alt="Public booking form showing session options before a client selects a time." width="1300" height="841" /></a>
+<figcaption>The package determines how much time the reservation needs. A price estimate alone doesn’t hold the slot.</figcaption>
+</figure>
 
-A cheque in hand should pause reminders, but it shouldn’t reduce the outstanding balance until it clears. I track pending receipts separately from cleared payments and save the accepted payment methods on each invoice. Changing my defaults leaves existing instructions intact.
+## What happens when Stripe retries
 
-## What I verified in production
+A webhook can arrive twice. It can also arrive again after a crash, when the server has received the event but hasn’t finished applying the payment.
 
-I enabled database-backed photography scheduling and prepayment in production. In a controlled calendar check, creating a reservation removed the interval from public availability. Moving it and cancelling it updated the connected calendar.
+I moved reconciliation into one transaction that records the payment, updates the invoice and marks the event complete. A retry can finish interrupted work without crediting the same deposit twice. A late failure notification can’t reverse an already settled attempt.
 
-I tested payment success, expiry and duplicate delivery in Stripe’s sandbox. I haven’t verified a complete paid client booking through the new flow in production. The separate meeting scheduler was still disabled at the last documented rollout.
+I replayed signed Stripe events in the sandbox for invoice checkout and booking checkout. Each path ended with one cleared deposit, one reservation and the expected outstanding balance.
+
+## Editing a large gallery
+
+I want to rearrange a whole collection without loading thousands of thumbnails at once. I kept selections across pages, limited the editor to 48 photo cards per page and removed inactive collections from the DOM. I can undo a move or preview a layout before publishing.
+
+With 5,000 synthetic photos in a local Chrome test, the longest initial main-thread task dropped from 1,417 ms to 80 ms. That measures one source of browser freezes. Switching categories in a small gallery was slightly slower.
+
+## What I deployed and how I checked it
+
+I deployed and enabled the document assistant for admin use. Saving requires my approval. I tested extraction, corrections and paired saves with synthetic requests in an isolated environment. A clean database exposed missing permissions, so I added a migration and tested that the editor could reopen saved records.
+
+Photography scheduling and prepayment are live. In a controlled production check, a reservation removed the interval from public availability. Moving and cancelling it updated the connected calendar. The payment replay results above come from the sandbox.
 
 ## Where the guarantee ends
 
